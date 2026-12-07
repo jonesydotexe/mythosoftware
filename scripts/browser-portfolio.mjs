@@ -30,7 +30,9 @@ await page.addScriptTag({content:axe.source});
 const result=await page.evaluate(async()=>await window.axe.run());
 assert.equal(result.violations.length,0,JSON.stringify(result.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))));
 await page.locator('nav a[href="#development"]').click();
-const aide=page.locator('.aide');
+const aide=page.locator('#development .aide');
+await page.waitForURL(url=>url.hash==='#development',{timeout:5000});
+await aide.waitFor({state:'visible',timeout:5000});
 assert(await aide.isVisible(),'aide section hidden');
 const definitions=[
  ['logos','reason',['circle:cx=30,cy=30,r=20','path:d=M10 30H50M30 10V50']],
