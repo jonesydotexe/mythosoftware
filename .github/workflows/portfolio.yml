@@ -19,6 +19,9 @@ jobs:
       - run: node scripts/validate-portfolio.mjs
       - run: node scripts/generate-portfolio.mjs
       - run: node scripts/validate-portfolio.mjs
+      - run: node scripts/generate-metrics.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-artifact@v4
         with:
           name: portfolio-snapshot
