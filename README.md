@@ -1,7 +1,15 @@
-# mytho.software v0.4.4 — release candidate
+# mytho.software v0.4.6 — unreleased
 
-Static website. Serve the directory containing index.html and src/ on a static host. Preserve the previous release for rollback.
+Static HTML, CSS and JavaScript portfolio. Serve the repository root over HTTP; JSON loading requires HTTP rather than file URLs.
 
-Changes: approved navigation, centered ethos, aide grid, assurance, nlhe.poker roadmap, centered options caption. Existing geometry guide control retained in options.
+## Development
 
-Checks: JavaScript syntax, unique IDs, local entry assets, internal anchor targets and navigation count passed. Chromium execution blocked by administrator policy for both file and localhost URLs; responsive layout, accessibility and interaction tests remain unverified. No live deployment performed. Hosting access, licensing and release acceptance outstanding.
+Use Node.js 22. Run `node scripts/validate-portfolio.mjs` for structural checks. Run `node scripts/generate-portfolio.mjs` to refresh the imported nlhe.poker changelog. Run `node scripts/generate-metrics.mjs` to collect bounded GitHub metadata. Browser checks require Playwright 1.56.1, axe-core 4.11.0 and Chromium; CI uses Ubuntu 24.04.
+
+## Evidence
+
+[Feature-branch validation](https://github.com/jonesydotexe/mythosoftware/actions/runs/47881082170) passed structural checks and five Chromium viewport checks, including scoped changelog axe analysis. This is not independent certification. Physical devices, full-site accessibility and production behaviour remain unverified.
+
+## Release
+
+Review the feature branch and require successful validation and explicit release approval before merging. Existing Pages publication is separate from generated workflow artifacts; metrics and refreshed snapshots are not automatically published. Retain previous source revision for rollback.
