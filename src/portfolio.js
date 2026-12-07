@@ -6,6 +6,8 @@
  const add=(root,tag,value)=>{const n=el(tag,value);root.append(n);return n};
  try{
  const [projects,audits,changes]=await Promise.all(['projects','audit','changelog'].map(async name=>{const r=await fetch('portfolio/'+name+'.json');if(!r.ok)throw Error('Portfolio data unavailable');return r.json()}));
+ const metricsRoot=el('div');metricsRoot.className='portfolio-metrics';auditRoot.before(metricsRoot);
+ try{const response=await fetch('portfolio/metrics.json');if(!response.ok)throw Error('metrics');const m=await response.json();add(metricsRoot,'h2','engineering evidence');add(metricsRoot,'p','Snapshot: '+m.generatedAt+' · source tree on main');for(const x of m.records){const d=add(metricsRoot,'details');add(d,'summary',x.repo);for(const [label,value] of [['Source bytes',x.sourceBytes],['Test scripts (not test cases)',x.testScripts],['Successful workflow runs',x.successfulRuns],['Successful Pages runs',x.successfulPagesRuns],['Published GitHub releases',x.publishedReleases]])add(d,'p',label+': '+(value??'unverified'));add(d,'p',x.scope);d.append(link(x.reference,'source'))}add(metricsRoot,'p','Activity and code volume do not independently establish software quality.')}catch{add(metricsRoot,'p','Metrics unavailable.')}
  const pf=document.getElementById('change-project'),cf=document.getElementById('change-category');
  for(const p of projects){const o=el('option',p.name);o.value=p.id;pf.append(o)}
  for(const p of projects){
