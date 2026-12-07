@@ -1,0 +1,13 @@
+@import url("core/parameters.css");
+@import url("core/geometry.css");
+@import url("core/base.css");
+@import url("components/controls.css");
+@import url("components/panels.css");
+
+.manifesto{font-size:20px;line-height:1.8;color:var(--fg)} .relationship{max-width:480px} nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px} input{text-align:center}
+
+.principles{list-style:none;padding:0;margin:24px auto;max-width:640px}.principles li{padding:12px;border-bottom:1px solid var(--border)}hr{border:0;border-top:1px solid var(--border)}button[aria-pressed=true]{background:var(--fg);color:var(--bg)}main section+section:not([hidden]){border-top:1px solid var(--border);margin-top:32px;padding-top:32px}
+
+.ethos-prose{max-width:540px;margin:32px auto;text-align:center}.ethos-prose p{line-height:1.8;margin:0 0 28px}#ethos .relationship{display:block;margin:24px auto;width:100%}
+
+nav{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0;margin:0;border-bottom:1px solid var(--border)} header p{margin:8px 0} .brand{text-decoration:none} h1,h2{font-weight:500;text-align:center;margin:0 0 8px} article{padding:16px 0} article p{margin:8px auto} .ethos-prose p{margin:0 0 24px;text-align:center} .aide{max-width:580px;margin:32px auto 0;text-align:center}.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px auto}.cell{border:1px solid var(--border);padding:16px 4px;min-width:0;overflow-wrap:anywhere}.cell small{display:block}.options-caption{display:flex;align-items:center;justify-content:center;min-height:64px;padding:16px;text-align:center;margin:0} @media(max-width:350px){.cells{grid-template-columns:repeat(2,minmax(0,1fr))}}
