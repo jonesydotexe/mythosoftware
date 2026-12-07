@@ -29,6 +29,36 @@ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)
 await page.addScriptTag({content:axe.source});
 const result=await page.evaluate(async()=>await window.axe.run());
 assert.equal(result.violations.length,0,JSON.stringify(result.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))));
+await page.locator('nav a[href="#development"]').click();
+const aide=page.locator('.aide');
+assert(await aide.isVisible(),'aide section hidden');
+const definitions=[
+ ['logos','reason',['circle:cx=30,cy=30,r=20','path:d=M10 30H50M30 10V50']],
+ ['telos','purpose',['path:d=M30 8L8 48H52ZM30 8V48']],
+ ['eidos','form',['rect:x=10,y=10,width=40,height=40','rect:x=20,y=20,width=20,height=20']],
+ ['kosmos','world',['circle:cx=30,cy=30,r=21','ellipse:cx=30,cy=30,rx=10,ry=21','path:d=M9 30H51']],
+ ['aion','continuity',['path:d=M30 30C3-8 3 68 30 30C57-8 57 68 30 30Z']],
+ ['ousia','being',['circle:cx=30,cy=30,r=21','circle:cx=30,cy=30,r=10','circle:cx=30,cy=30,r=2,fill=currentColor']]
+];
+assert.equal(await aide.locator('.cells .cell').count(),6);
+for(let i=0;i<definitions.length;i++){
+ const [name,meaning,shapes]=definitions[i],cell=aide.locator('.cell').nth(i),svg=cell.locator('svg');
+ assert.equal(await cell.locator('span').innerText(),name);
+ assert.equal(await cell.locator('small').innerText(),meaning);
+ const actual=await svg.evaluate(el=>({
+  viewBox:el.getAttribute('viewBox'),stroke:el.getAttribute('stroke'),
+  strokeWidth:el.getAttribute('stroke-width'),fill:el.getAttribute('fill'),
+  hidden:el.getAttribute('aria-hidden'),focusable:el.getAttribute('focusable'),
+  shapes:Array.from(el.children).map(c=>c.tagName.toLowerCase()+':'+Array.from(c.attributes).map(a=>a.name+'='+a.value).join(','))
+ }));
+ assert.deepEqual(actual,{viewBox:'0 0 60 60',stroke:'currentColor',strokeWidth:'1.4',fill:'none',hidden:'true',focusable:'false',shapes},name+' geometry');
+ const rect=await svg.boundingBox();
+ assert.equal(Math.round(rect.width),64,name+' width');
+ assert.equal(Math.round(rect.height),64,name+' height');
+ const cellRect=await cell.boundingBox();
+ assert(Math.abs((rect.x+rect.width/2)-(cellRect.x+cellRect.width/2))<1,name+' central alignment');
+}
+assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'aide overflow '+width);
 await page.close();console.log('Passed viewport '+width+'x'+height);
 }
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
