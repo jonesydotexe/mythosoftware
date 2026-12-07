@@ -1,6 +1,21 @@
 [
   {
     "project": "main",
+    "version": "v0.4.6",
+    "date": "2026-12-07",
+    "category": "added",
+    "summary": "Public DevSecOps audit, filterable ecosystem changelog and validation workflow on feature branch; not released.",
+    "validation": [
+      "Structural checks, aggregation and five Chromium viewport checks passed"
+    ],
+    "limitations": [
+      "Full-site accessibility, physical devices and production deployment unverified"
+    ],
+    "reference": "https://github.com/jonesydotexe/mythosoftware/actions/runs/47881082170",
+    "validationStatus": "remote feature-branch validation"
+  },
+  {
+    "project": "main",
     "version": "v0.4.5",
     "date": "2026-12-07",
     "category": "fixed",
