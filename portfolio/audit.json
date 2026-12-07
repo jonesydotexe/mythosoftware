@@ -23,15 +23,15 @@
       },
       {
         "category": "automated testing",
-        "score": null,
-        "evidence": null,
-        "notes": "Insufficient inspected evidence"
+        "score": 4,
+        "evidence": "https://github.com/jonesydotexe/mythosoftware/actions/runs/47881082170",
+        "notes": "Structural and Chromium regression checks passed at five viewports on feature branch; production unverified."
       },
       {
         "category": "continuous integration",
-        "score": null,
-        "evidence": null,
-        "notes": "Insufficient inspected evidence"
+        "score": 4,
+        "evidence": "https://github.com/jonesydotexe/mythosoftware/actions/runs/47881082170",
+        "notes": "Dedicated portfolio workflow completed successfully on feature branch."
       },
       {
         "category": "continuous delivery",
@@ -95,9 +95,9 @@
       },
       {
         "category": "accessibility",
-        "score": null,
-        "evidence": null,
-        "notes": "Insufficient inspected evidence"
+        "score": 4,
+        "evidence": "https://github.com/jonesydotexe/mythosoftware/actions/runs/47881082170",
+        "notes": "Scoped axe-core changelog checks passed at five viewports; full-site and manual accessibility unverified."
       },
       {
         "category": "documentation",
