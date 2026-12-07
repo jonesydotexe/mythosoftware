@@ -1,0 +1,31 @@
+name: Portfolio validation
+on:
+  pull_request:
+  push:
+    branches: [main, feature/public-devsecops-portfolio]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check src/app.js
+      - run: node --check src/portfolio.js
+      - run: node scripts/validate-portfolio.mjs
+      - run: node scripts/generate-portfolio.mjs
+      - run: node scripts/validate-portfolio.mjs
+      - run: node scripts/generate-metrics.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-snapshot
+          path: portfolio/
+      - run: npm install --no-save --package-lock=false playwright@1.56.1 axe-core@4.11.0
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/browser-portfolio.mjs

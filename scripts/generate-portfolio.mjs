@@ -1,0 +1,11 @@
+import {readFile,writeFile} from 'node:fs/promises';
+const path='portfolio/changelog.json';
+const previous=JSON.parse(await readFile(path,'utf8'));
+const url='https://raw.githubusercontent.com/jonesydotexe/nlhe-poker/main/changelog.json';
+const response=await fetch(url,{signal:AbortSignal.timeout(30000)});
+if(!response.ok)throw Error('Source unavailable: '+response.status);
+const source=await response.json();
+if(!Array.isArray(source)||!source.length)throw Error('Invalid source changelog');
+const imported=source.map(x=>{if(typeof x.version!=='string'||!Array.isArray(x.changes))throw Error('Invalid source entry');return {project:'nlhe.poker',version:x.version,date:null,category:null,summary:[x.title,...x.changes].filter(Boolean).join('; '),validation:x.validation||[],limitations:x.limitations||[],reference:'https://github.com/jonesydotexe/nlhe-poker/blob/main/changelog.json',validationStatus:'project-reported'}});
+await writeFile(path,JSON.stringify([...previous.filter(x=>x.project!=='nlhe.poker'),...imported],null,2)+'\n');
+console.log('Imported '+imported.length+' project-reported entries');
