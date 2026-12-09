@@ -1,6 +1,21 @@
 [
   {
     "project": "main",
+    "version": "v0.4.7",
+    "date": "2026-12-09",
+    "category": "changed",
+    "summary": "Introduce alea, ludus, praxis, gnosis and lexis portfolio identities and ROGBP accents; retain product names and historical aide geometry.",
+    "validation": [
+      "Five project entries and unchanged aide SVGs checked against main."
+    ],
+    "limitations": [
+      "CI and browser validation pending; concept projects are not verified implementations."
+    ],
+    "reference": "https://github.com/jonesydotexe/mythosoftware/pull/4",
+    "validationStatus": "pending"
+  },
+  {
+    "project": "main",
     "version": "v0.4.6",
     "date": "2026-12-07",
     "category": "added",
