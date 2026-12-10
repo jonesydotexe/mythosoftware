@@ -4,6 +4,21 @@
     "version": "v0.4.7",
     "date": "2026-12-10",
     "category": "changed",
+    "summary": "Align dark-mode ROGBP and reciprocal PBGOR portfolio accents with ROSE; add eleven semantic colour tokens.",
+    "validation": [
+      "Portfolio validation passed for palette commit c3dc8eb."
+    ],
+    "limitations": [
+      "Browser visual review and final combined-commit CI pending; D colour unrecovered; light-mode variants retained."
+    ],
+    "reference": "https://github.com/jonesydotexe/mythosoftware/pull/5",
+    "validationStatus": "pending"
+  },
+  {
+    "project": "main",
+    "version": "v0.4.7",
+    "date": "2026-12-10",
+    "category": "changed",
     "summary": "Reconcile anthro identity, five domains and products, reciprocal subheaders and tools; retain specialist nlhe.poker and historical aide geometry.",
     "validation": [
       "Historical SVG definitions compared before HTML commit."
