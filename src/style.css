@@ -15,12 +15,15 @@ nav{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0;margin:0;
 .portfolio{max-width:720px;margin-inline:auto;text-align:center;overflow-wrap:anywhere}.portfolio details{border:1px solid var(--border);padding:16px;margin:8px 0;text-align:center}.portfolio summary{cursor:pointer;padding:8px}.portfolio-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:16px 0}.portfolio select{max-width:100%;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--border);padding:8px}.portfolio a{display:inline-block;padding:8px}.portfolio :focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 
 /* ROGBP portfolio accents; darker equivalents for light surfaces. */
-.project-r{--project-accent:#ef9999}.project-o{--project-accent:#e3b477}.project-g{--project-accent:#82bd99}.project-b{--project-accent:#80b9e0}.project-p{--project-accent:#b49ad9}
+.project-r{--project-accent:#ef9999}.project-o{--project-accent:#e1b68c}.project-g{--project-accent:#a8ce91}.project-b{--project-accent:#8da8e8}.project-p{--project-accent:#c2afd6}
 .project h2{color:var(--fg)}.project h2::before{content:"";display:block;width:32px;height:3px;margin:0 auto 8px;background:var(--project-accent)}
 
-/* canonical dark palette; accessible light-mode equivalents */
-.project-r{--project-secondary:#b49ad9}.project-o{--project-secondary:#80b9e0}.project-g{--project-secondary:#82bd99}.project-b{--project-secondary:#e3b477}.project-p{--project-secondary:#ef9999}
+/* ROSE-derived dark palette; accessible light-mode equivalents */
+.project-r{--project-secondary:#c2afd6}.project-o{--project-secondary:#8da8e8}.project-g{--project-secondary:#a8ce91}.project-b{--project-secondary:#e1b68c}.project-p{--project-secondary:#ef9999}
 .project h2{color:var(--project-accent)}.project .project-subheader{color:var(--project-secondary)}
-.tools-subheader{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.tools-subheader span:nth-child(1){color:#b49ad9}.tools-subheader span:nth-child(2){color:#80b9e0}.tools-subheader span:nth-child(3){color:#82bd99}.tools-subheader span:nth-child(4){color:#e3b477}.tools-subheader span:nth-child(5){color:#ef9999}
+.tools-subheader{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.tools-subheader span:nth-child(1){color:#c2afd6}.tools-subheader span:nth-child(2){color:#8da8e8}.tools-subheader span:nth-child(3){color:#a8ce91}.tools-subheader span:nth-child(4){color:#e1b68c}.tools-subheader span:nth-child(5){color:#ef9999}
 .light .project-r{--project-accent:#963f3f;--project-secondary:#65498b}.light .project-o{--project-accent:#805719;--project-secondary:#275d80}.light .project-g{--project-accent:#316749;--project-secondary:#316749}.light .project-b{--project-accent:#275d80;--project-secondary:#805719}.light .project-p{--project-accent:#65498b;--project-secondary:#963f3f}
 .light .tools-subheader span:nth-child(1){color:#65498b}.light .tools-subheader span:nth-child(2){color:#275d80}.light .tools-subheader span:nth-child(3){color:#316749}.light .tools-subheader span:nth-child(4){color:#805719}.light .tools-subheader span:nth-child(5){color:#963f3f}
+
+/* Shared ROSE semantic tokens; D intentionally unspecified pending recovery. */
+:root{--rose-x:#a0bdcf;--rose-y:#c2afd6;--rose-z:#e1b68c;--rose-v:#e6a38c;--rose-t:#83c5be;--rose-p:#ef9999;--rose-q:#a8ce91;--rose-m:#d4a4ce;--rose-n:#d4d49a;--rose-e:#dedede;--rose-c:#8da8e8}
