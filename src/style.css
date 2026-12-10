@@ -17,3 +17,10 @@ nav{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0;margin:0;
 /* ROGBP portfolio accents; darker equivalents for light surfaces. */
 .project-r{--project-accent:#ef9999}.project-o{--project-accent:#e3b477}.project-g{--project-accent:#82bd99}.project-b{--project-accent:#80b9e0}.project-p{--project-accent:#b49ad9}
 .project h2{color:var(--fg)}.project h2::before{content:"";display:block;width:32px;height:3px;margin:0 auto 8px;background:var(--project-accent)}
+
+/* canonical dark palette; accessible light-mode equivalents */
+.project-r{--project-secondary:#b49ad9}.project-o{--project-secondary:#80b9e0}.project-g{--project-secondary:#82bd99}.project-b{--project-secondary:#e3b477}.project-p{--project-secondary:#ef9999}
+.project h2{color:var(--project-accent)}.project .project-subheader{color:var(--project-secondary)}
+.tools-subheader{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.tools-subheader span:nth-child(1){color:#b49ad9}.tools-subheader span:nth-child(2){color:#80b9e0}.tools-subheader span:nth-child(3){color:#82bd99}.tools-subheader span:nth-child(4){color:#e3b477}.tools-subheader span:nth-child(5){color:#ef9999}
+.light .project-r{--project-accent:#963f3f;--project-secondary:#65498b}.light .project-o{--project-accent:#805719;--project-secondary:#275d80}.light .project-g{--project-accent:#316749;--project-secondary:#316749}.light .project-b{--project-accent:#275d80;--project-secondary:#805719}.light .project-p{--project-accent:#65498b;--project-secondary:#963f3f}
+.light .tools-subheader span:nth-child(1){color:#65498b}.light .tools-subheader span:nth-child(2){color:#275d80}.light .tools-subheader span:nth-child(3){color:#316749}.light .tools-subheader span:nth-child(4){color:#805719}.light .tools-subheader span:nth-child(5){color:#963f3f}
