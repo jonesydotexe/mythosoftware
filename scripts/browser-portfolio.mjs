@@ -36,7 +36,9 @@ const aide=page.locator('#development .aide');
 await page.waitForURL(url=>url.hash==='#development',{timeout:5000});
 await aide.waitFor({state:'visible',timeout:5000});
 assert(await aide.isVisible(),'aide section hidden');
-assert.deepEqual(await page.locator('#development .project h2').allTextContents(),['001 · alea','002 · ludus','003 · praxis','004 · gnosis','005 · lexis']);
+assert.deepEqual(await page.locator('#development .project h2').allTextContents(),['choice','adventure','desk','knowledge','tools']);
+assert.deepEqual(await page.locator('#development .project-subheader').allTextContents(),['decision and uncertainty','interactive worlds','personal computing','relational understanding','personal agency']);
+assert.deepEqual(await page.locator('.tools-subheader span').allTextContents(),['recall','speak','plan','learn','think']);
 const definitions=[
  ['logos','reason',['circle:cx=30,cy=30,r=20','path:d=M10 30H50M30 10V50']],
  ['telos','purpose',['path:d=M30 8L8 48H52ZM30 8V48']],
