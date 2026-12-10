@@ -754,5 +754,113 @@
         "notes": "Concept stage; implementation and evidence unverified."
       }
     ]
+  },
+  {
+    "project": "choice",
+    "date": "2026-12-10",
+    "assessments": [
+      {
+        "category": "source control",
+        "score": null,
+        "evidence": null,
+        "notes": "Concept stage; implementation and evidence unverified."
+      },
+      {
+        "category": "architecture",
+        "score": null,
+        "evidence": null,
+        "notes": "Concept stage; implementation and evidence unverified."
+      },
+      {
+        "category": "build reproducibility",
+        "score": null,
+        "evidence": null,
+        "notes": "Concept stage; implementation and evidence unverified."
+      },
+      {
+        "category": "automated testing",
+        "score": null,
+        "evidence": null,
+        "notes": "Concept stage; implementation and evidence unverified."
+      },
+      {
+        "category": "continuous integration",
+        "score": null,
+        "evidence": null,
+        "notes": "Concept stage; implementation and evidence unverified."
+      },
+      {
+        "category": "continuous delivery",
+        "score": null,
+        "evidence": null,
+        "notes": "Concept stage; implementation and evidence unverified."
+      },
+      {
+        "category": "infrastructure as code",
+        "score": null,
+        "evidence": null,
+        "notes": "Concept stage; implementation and evidence unverified."
+      },
+      {
+        "category": "authentication and authorisation",
+        "score": null,
+        "evidence": null,
+        "notes": "Concept stage; implementation and evidence unverified."
+      },
+      {
+        "category": "dependency security",
+        "score": null,
+        "evidence": null,
+        "notes": "Concept stage; implementation and evidence unverified."
+      },
+      {
+        "category": "secret management",
+        "score": null,
+        "evidence": null,
+        "notes": "Concept stage; implementation and evidence unverified."
+      },
+      {
+        "category": "data protection",
+        "score": null,
+        "evidence": null,
+        "notes": "Concept stage; implementation and evidence unverified."
+      },
+      {
+        "category": "deployment security",
+        "score": null,
+        "evidence": null,
+        "notes": "Concept stage; implementation and evidence unverified."
+      },
+      {
+        "category": "operational monitoring",
+        "score": null,
+        "evidence": null,
+        "notes": "Concept stage; implementation and evidence unverified."
+      },
+      {
+        "category": "backup and recovery",
+        "score": null,
+        "evidence": null,
+        "notes": "Concept stage; implementation and evidence unverified."
+      },
+      {
+        "category": "incident management",
+        "score": null,
+        "evidence": null,
+        "notes": "Concept stage; implementation and evidence unverified."
+      },
+      {
+        "category": "accessibility",
+        "score": null,
+        "evidence": null,
+        "notes": "Concept stage; implementation and evidence unverified."
+      },
+      {
+        "category": "documentation",
+        "score": null,
+        "evidence": null,
+        "notes": "Concept stage; implementation and evidence unverified."
+      }
+    ]
   }
 ]
