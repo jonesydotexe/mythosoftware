@@ -1,8 +1,8 @@
 [
   {
     "id": "main",
-    "name": "mytho.software",
-    "version": "v0.4.5",
+    "name": "anthro.software",
+    "version": "v0.4.7",
     "status": "source integrated",
     "repository": "https://github.com/jonesydotexe/mythosoftware",
     "deployment": "https://jonesydotexe.github.io/mythosoftware/",
@@ -12,6 +12,16 @@
       "JavaScript"
     ],
     "next": "public audit and changelog"
+  },
+  {
+    "id": "choice",
+    "name": "judge · choice",
+    "version": null,
+    "status": "concept · implementation unverified",
+    "repository": null,
+    "deployment": null,
+    "stack": [],
+    "next": "validate decision matrix mvp"
   },
   {
     "id": "nlhe.poker",
@@ -30,19 +40,29 @@
   },
   {
     "id": "arcadia",
-    "name": "arcadia",
+    "name": "imagine · adventure",
     "version": null,
-    "status": "unverified",
+    "status": "concept · implementation unverified",
     "repository": null,
     "deployment": null,
     "stack": [],
     "next": null
   },
   {
-    "id": "mythos",
-    "name": "mythos",
+    "id": "praxis",
+    "name": "act · desk",
     "version": null,
-    "status": "unverified",
+    "status": "concept · implementation unverified",
+    "repository": null,
+    "deployment": null,
+    "stack": [],
+    "next": "validate PLT geometry and deterministic interaction"
+  },
+  {
+    "id": "mythos",
+    "name": "know · knowledge",
+    "version": null,
+    "status": "concept · implementation unverified",
     "repository": null,
     "deployment": null,
     "stack": [],
@@ -50,9 +70,9 @@
   },
   {
     "id": "aide",
-    "name": "aide",
+    "name": "express · tools",
     "version": null,
-    "status": "unverified",
+    "status": "concept · implementation unverified",
     "repository": null,
     "deployment": null,
     "stack": [],

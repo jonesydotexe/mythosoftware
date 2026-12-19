@@ -7,6 +7,7 @@ import axe from 'axe-core';
 const root=process.cwd(),types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json'};
 const server=createServer(async(req,res)=>{try{const p=resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(!p.startsWith(root+sep))throw Error('path');res.setHeader('Content-Type',types[extname(p)]||'text/plain');res.end(await readFile(p))}catch{res.statusCode=404;res.end()}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const projects=JSON.parse(await readFile('portfolio/projects.json','utf8'));
 let browser;
 try{
 browser=await chromium.launch();
@@ -14,7 +15,8 @@ for(const [width,height] of [[360,800],[800,360],[768,1024],[1080,1920],[1920,10
 const page=await browser.newPage({viewport:{width,height}});
 await page.goto('http://127.0.0.1:'+server.address().port+'/index.html#devsecops');
 await page.locator('#audit-records > details').first().waitFor();
-assert.equal(await page.locator('#audit-records > details').count(),6);
+assert.equal(await page.locator('#audit-records > details').count(),projects.length);
+assert.deepEqual(await page.locator('#audit-records > details > summary').allTextContents(),projects.map(p=>p.name+' · '+(p.version||'unverified')));
 await page.locator('#audit-records > details > summary').first().click();
 assert(await page.locator('#audit-records > details').first().evaluate(e=>e.open));
 assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'audit overflow '+width);
@@ -34,6 +36,9 @@ const aide=page.locator('#development .aide');
 await page.waitForURL(url=>url.hash==='#development',{timeout:5000});
 await aide.waitFor({state:'visible',timeout:5000});
 assert(await aide.isVisible(),'aide section hidden');
+assert.deepEqual(await page.locator('#development .project h2').allTextContents(),['choice','adventure','desk','knowledge','tools']);
+assert.deepEqual(await page.locator('#development .project-subheader').allTextContents(),['decision and uncertainty','interactive worlds','personal computing','relational understanding','personal agency']);
+assert.deepEqual(await page.locator('.tools-subheader span').allTextContents(),['recall','speak','plan','learn','think']);
 const definitions=[
  ['logos','reason',['circle:cx=30,cy=30,r=20','path:d=M10 30H50M30 10V50']],
  ['telos','purpose',['path:d=M30 8L8 48H52ZM30 8V48']],
